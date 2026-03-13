@@ -1,0 +1,435 @@
+Type	Bits	Description
+bit	1	2-state (0 or 1)
+logic	1	4-state
+byte	8	signed
+shortint	16	integer
+int	32	integer
+longint	64	integer
+integer	32	old Verilog
+
+
+module datatype_demo;
+
+bit a;
+logic b;
+byte c;
+int d;
+longint e;
+
+initial begin
+
+a = 1;
+b = 0;
+c = 8'hAA;
+d = 100;
+e = 50000;
+
+$display("bit a = %0d",a);
+$display("logic b = %0d",b);
+$display("byte c = %0h",c);
+$display("int d = %0d",d);
+$display("longint e = %0d",e);
+
+end
+
+endmodule
+
+
+
+bit a = 1
+logic b = 0
+byte c = aa
+int d = 100
+longint e = 50000
+
+
+3. logic vs reg vs wire
+Type	Usage
+wire	continuous assignment
+reg	procedural blocks
+logic	replacement for reg
+
+
+
+
+
+
+
+  module wire_example;
+
+wire y;
+assign y = 1;
+
+initial
+$display(y);
+
+endmodule
+
+
+
+
+
+
+module reg_example;
+
+reg a;
+
+initial begin
+
+a = 1;
+$display(a);
+
+end
+
+endmodule
+
+
+
+
+
+module logic_example;
+
+logic a;
+
+initial begin
+
+a = 1;
+$display(a);
+
+end
+
+endmodule
+
+
+
+
+
+
+
+
+
+
+
+4. typedef
+
+Used to create custom types.
+
+Example 1 – typedef int
+module typedef_demo;
+
+typedef int myint;
+
+myint a;
+
+initial begin
+
+a = 50;
+
+$display("Value = %0d",a);
+
+end
+
+endmodule
+
+Output
+
+Value = 50
+Example 2 – typedef array
+module typedef_array;
+
+typedef int arr[5];
+
+arr a;
+
+initial begin
+
+a[0]=10;
+a[1]=20;
+
+$display(a[0]);
+$display(a[1]);
+
+end
+
+endmodule
+
+Output
+
+10
+20
+
+
+
+
+
+
+
+
+5. ENUM (Enumeration)
+
+Used to represent states clearly.
+
+Example: FSM states.
+
+Example 1 – Basic Enum
+module enum_demo;
+
+typedef enum {IDLE,READ,WRITE} state_t;
+
+state_t state;
+
+initial begin
+
+state = IDLE;
+$display(state);
+
+state = READ;
+$display(state);
+
+state = WRITE;
+$display(state);
+
+end
+
+endmodule
+
+Output
+
+0
+1
+2
+Example 2 – Enum with values
+module enum_value;
+
+typedef enum {IDLE=0, READ=5, WRITE=10} state_t;
+
+state_t state;
+
+initial begin
+
+state = WRITE;
+
+$display(state);
+
+end
+
+endmodule
+
+Output
+
+10
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+6. Struct
+
+Struct groups multiple variables together.
+
+Similar to C struct.
+
+Example 1 – Basic Struct
+module struct_demo;
+
+typedef struct {
+
+int id;
+int data;
+
+} packet;
+
+packet p;
+
+initial begin
+
+p.id = 10;
+p.data = 55;
+
+$display("id=%0d data=%0d",p.id,p.data);
+
+end
+
+endmodule
+
+Output
+
+id=10 data=55
+Example 2 – Struct with array
+module struct_array;
+
+typedef struct {
+
+int id;
+int data;
+
+} packet;
+
+packet p[2];
+
+initial begin
+
+p[0].id=1;
+p[0].data=100;
+
+p[1].id=2;
+p[1].data=200;
+
+$display(p[0].data);
+$display(p[1].data);
+
+end
+
+endmodule
+
+Output
+
+100
+200
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+7. Packed vs Unpacked Arrays
+
+Very important for hardware modeling.
+
+Packed Array
+
+Stored as continuous bits.
+
+Example
+
+bit [7:0] data;
+Example
+module packed_demo;
+
+bit [7:0] a;
+
+initial begin
+
+a = 8'b10101010;
+
+$display(a);
+
+end
+
+endmodule
+
+Output
+
+10101010
+Unpacked Array
+
+Stored as separate memory locations.
+
+Example
+
+int arr[5];
+Example
+module unpacked_demo;
+
+int arr[3];
+
+initial begin
+
+arr[0]=10;
+arr[1]=20;
+arr[2]=30;
+
+$display(arr[0]);
+$display(arr[1]);
+$display(arr[2]);
+
+end
+
+endmodule
+
+Output
+
+10
+20
+30
+Packed vs Unpacked Example
+module both_array;
+
+bit [7:0] data [4];
+
+initial begin
+
+data[0]=8'hAA;
+data[1]=8'hBB;
+
+$display(data[0]);
+$display(data[1]);
+
+end
+
+endmodule
+
+Output
+
+aa
+bb
+Mini Practice Problems
+
+Try these:
+
+Problem 1
+
+Create
+
+struct student
+name
+marks
+
+Display values.
+
+Problem 2
+
+Create enum
+
+RED
+GREEN
+BLUE
+
+Print values.
+
+Problem 3
+
+Create packed array
+
+16 bit register
+
+Store 16'hABCD.
+
+End of Week-1 You Should Know
+
+✔ Data types
+✔ logic vs wire vs reg
+✔ typedef
+✔ enum
+✔ struct
+✔ packed arrays
+
+]
